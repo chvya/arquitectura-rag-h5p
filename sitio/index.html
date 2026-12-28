@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitectura RAG: capas del sistema y diagnóstico de errores</title>
+<meta name="author" content="Angel David Gadvay Cepeda">
+<meta name="description" content="Recurso educativo interactivo H5P sobre la arquitectura RAG para la asignatura Base de Conocimiento. Ingeniería de Software, ESPOCH.">
+<meta name="keywords" content="RAG, embeddings, base de datos vectorial, LLM, H5P, recurso educativo">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<style>
+body{margin:0;background:#eef2f5;color:#1c2b39;font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:16px}
+#recurso{background:#fff;min-height:480px}
+#carga{padding:48px 16px;text-align:center}
+footer{max-width:1180px;margin:0 auto;padding:4px 16px 24px;font-size:14px}
+footer a{color:#0b6e78}
+@media (max-width:640px){main{padding:0}}
+</style>
+</head>
+<body>
+<main>
+<div id="recurso"><p id="carga">Cargando el recurso interactivo…</p></div>
+<noscript><p>Active JavaScript en el navegador para usar el recurso interactivo.</p></noscript>
+</main>
+<footer>Angel David Gadvay Cepeda · Ingeniería de Software, ESPOCH · 2026 · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">CC BY-NC-SA 4.0</a> · <a href="Arquitectura_RAG_7331.h5p" download>Descargar el archivo .h5p</a></footer>
+<script src="reproductor/main.bundle.js"></script>
+<script>
+window.H5PIntegration = { l10n: { H5P: {
+  fullscreen: 'Pantalla completa', disableFullscreen: 'Salir de pantalla completa', download: 'Descargar', copyrights: 'Derechos de uso',
+  copyrightInformation: 'Derechos de uso', close: 'Cerrar', title: 'Título', author: 'Autor', year: 'Año', source: 'Fuente', license: 'Licencia',
+  thumbnail: 'Miniatura', noCopyrights: 'No hay información de derechos para este contenido.', reuse: 'Reutilizar', reuseContent: 'Reutilizar contenido',
+  reuseDescription: 'Reutilizar este contenido.', downloadDescription: 'Descargar este contenido como archivo H5P.', copyrightsDescription: 'Ver los derechos de uso de este contenido.',
+  contentChanged: 'El contenido cambió desde la última visita.', startingOver: 'Se comenzará de nuevo.', by: 'por', showMore: 'Mostrar más', showLess: 'Mostrar menos', subLevel: 'Subnivel',
+  confirmDialogHeader: 'Confirmar acción', confirmDialogBody: 'Confirme que desea continuar. Esta acción no se puede deshacer.', cancelLabel: 'Cancelar', confirmLabel: 'Confirmar',
+  licenseU: 'No indicada', licenseCCBYNCSA: 'Atribución-NoComercial-CompartirIgual', licenseCC40: '4.0 Internacional', licenseC: 'Derechos de autor', contentType: 'Tipo de contenido',
+  licenseExtras: 'Información adicional de la licencia', changes: 'Registro de cambios', contentCopied: 'Contenido copiado al portapapeles'
+} } };
+const titulo = 'Arquitectura RAG: capas del sistema y diagnóstico de errores';
+const base = new URL('.', window.location.href).pathname;
+const contenedor = document.getElementById('recurso');
+new H5PStandalone.H5P(contenedor, {
+  id: 'arquitectura-rag',
+  title: titulo,
+  metadata: { title: titulo, license: 'CC BY-NC-SA', licenseVersion: '4.0', yearFrom: '2026', authors: [{ name: 'Angel David Gadvay Cepeda', role: 'Author' }] },
+  h5pJsonPath: base + 'h5p',
+  frameJs: base + 'reproductor/frame.bundle.js',
+  frameCss: base + 'reproductor/styles/h5p.css',
+  frame: true,
+  fullScreen: true,
+  copyright: true,
+  icon: false,
+  export: false,
+  embed: false
+}).then(() => {
+  const aviso = document.getElementById('carga');
+  if (aviso) aviso.remove();
+  const marco = contenedor.querySelector('iframe');
+  const documento = marco && marco.contentDocument;
+  if (documento) {
+    // Traduce el encabezado fijo de la tabla de resultados del video.
+    const traducir = () => documento.querySelectorAll('.h5p-theme-result-screen li, .h5p-theme-result-screen span, .h5p-theme-result-screen div, .h5p-theme-result-screen th').forEach((e) => {
+      if (e.children.length === 0 && e.textContent.trim() === 'Question') e.textContent = 'Pregunta';
+    });
+    new MutationObserver(traducir).observe(documento.body, { childList: true, subtree: true });
+    traducir();
+  }
+}).catch(() => {
+  document.getElementById('carga').textContent = 'No se pudo cargar el recurso. Actualice la página.';
+});
+</script>
+</body>
+</html>
